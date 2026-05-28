@@ -1,0 +1,19 @@
+{
+  "fixture_id": "glam_ai_ad_1",
+  "platform": "Meta Ad Library",
+  "library_id": "1504716734637160",
+  "advertiser": "Glam AI",
+  "started_running": "2026-05-26",
+  "platforms": ["Facebook", "Instagram", "Messenger"],
+  "creative": {
+    "format": "video_reel",
+    "headline": "Is this really AI?",
+    "primary_text": "See yourself in any photo, instantly. Glam AI turns one selfie into pro-grade portraits, headshots, and dream looks — no studio, no editor, no hassle.",
+    "cta": "Download",
+    "landing_url": "https://glam.ai/?utm_source=meta&utm_campaign=is_this_really_ai",
+    "image_url": "https://example.cdn/glam_reel_1.mp4",
+    "thumbnail_alt": "Woman holding phone reflected in mirror, AI-generated portrait overlay"
+  },
+  "active": true,
+  "active_versions_note": "This ad has multiple versions"
+}

@@ -1,0 +1,20 @@
+{
+  "fixture_id": "glam_ai_ad_3",
+  "platform": "Meta Ad Library",
+  "library_id": "1018195280548557",
+  "advertiser": "Glam AI",
+  "started_running": "2026-05-28",
+  "total_active_time": "8 hrs",
+  "platforms": ["Facebook", "Instagram", "Messenger"],
+  "creative": {
+    "format": "video_reel",
+    "headline": "Is this really AI?",
+    "primary_text": "Your AI photoshoot — runway, beach, studio. Drop a selfie, get gallery-ready portraits in seconds. Try Glam AI free.",
+    "cta": "Download",
+    "landing_url": "https://glam.ai/photoshoot?utm_source=meta",
+    "image_url": "https://example.cdn/glam_reel_3.mp4",
+    "thumbnail_alt": "AI-generated cinematic portrait, dim blue light"
+  },
+  "active": true,
+  "active_versions_note": "This ad has multiple versions"
+}

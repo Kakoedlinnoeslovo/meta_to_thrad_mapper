@@ -1,0 +1,20 @@
+{
+  "fixture_id": "glam_ai_ad_2",
+  "platform": "Meta Ad Library",
+  "library_id": "1720645512283107",
+  "advertiser": "Glam AI",
+  "started_running": "2026-05-28",
+  "total_active_time": "7 hrs",
+  "platforms": ["Facebook", "Instagram", "Messenger"],
+  "creative": {
+    "format": "video_reel",
+    "headline": "You've been spotted on the game cam",
+    "primary_text": "Drop one selfie, pick a vibe, and Glam AI puts you anywhere — trail cam, red carpet, magazine cover. The viral filter your friends keep asking about.",
+    "cta": "Download",
+    "landing_url": "https://glam.ai/templates/game-cam?utm_source=meta",
+    "image_url": "https://example.cdn/glam_reel_2.mp4",
+    "thumbnail_alt": "Stylized portrait in a red dress, trail-cam overlay"
+  },
+  "active": true,
+  "active_versions_note": "This ad has multiple versions"
+}

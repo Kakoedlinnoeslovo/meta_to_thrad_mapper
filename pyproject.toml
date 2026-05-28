@@ -1,0 +1,37 @@
+[project]
+name = "meta-to-thrad-mapper"
+version = "0.1.0"
+description = "Buy-side Claude agent that recasts Meta ads as Thrad sponsored-message campaigns."
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.40.0",
+    "tavily-python>=0.5.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "typer>=0.13.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.1",
+    "rich>=13.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[project.scripts]
+thrad-agent = "agent.cli:app"
+thrad-exchange = "mock_exchange.app:run"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
