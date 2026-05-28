@@ -97,6 +97,24 @@ Approve this launch? [y/N]:
 
 **Iter 15 — final report.** Claude writes the human-readable launch summary, `stop_reason=end_turn`, the loop exits.
 
+### Example trace
+
+```
+iter 5  create_campaign  → validation_error: products.0.name, budget.bid_strategy, ... missing
+iter 6  create_campaign  → validation_error: bid_strategy must be 'CPC' or 'CPM'
+iter 7  create_campaign  → validation_error: bid_strategy=CPC requires positive cpc
+iter 8  create_campaign  ✅ camp_vzfaruag0kb9
+iter 9  submit_bid       ✅ win @ $1.25  (intent_score=1.0)
+iter 10 request_launch   → policy_violation: start 2025-01-03 is 12300h short of 48h lead
+iter 11 create_campaign  ✅ camp_g5zyac3hqjpa  (re-anchored to 2026-05-30 10:00)
+iter 13 request_launch   → policy_violation: start 2026-05-30 is 12.1h short of 48h lead
+iter 14 create_campaign  ✅ camp_d4t3x2a7lbmj  (re-anchored to 2026-05-31 10:00)
+iter 15 request_launch   → needs_approval  →  [y/N]: y  →  launched, wallet $2000 → $1920
+iter 16 final report     stop_reason=end_turn  tool_calls=15
+```
+
+Three self-correction loops in one run: (1) iters 5→8 patch schema errors one field at a time, (2) iters 10→14 re-anchor `start_date` against the exchange's wall clock after two `start_window_too_soon` violations, (3) iter 15 pauses at the approval gate for the operator's `y`.
+
 ## Three invariants the run demonstrates
 
 1. **Claude never bypasses Python policy.** Even when its own reasoning is confident, `policy_violation` responses force it back to the drawing board. The `create_campaign` and `request_launch` results are the source of truth, not Claude's beliefs.
@@ -111,7 +129,7 @@ The CLI itself isn't a REPL — it's a Typer app with a `run` subcommand that ta
 source .venv/bin/activate
 
 # Custom goal, default phase=4 (full agent + approval gate)
-PYTHONPATH=src python -m agent.cli run "your goal text here"
+PYTHONPATH=src python -m agent.cli run "Recast glam_ai_ad_2 as a Thrad sponsored-message campaign. \$80/day at \$1.25 CPC, start 2 days from today 10:00, country US."
 
 # Useful flags
 python -m agent.cli run "<goal>" --quiet      # suppress per-iteration trace
